@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <link rel="icon" href="data:," />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#163e35" />
+    <title>知页 · 智能软件概论课程助教</title>
+    <link rel="stylesheet" href="./course.css" />
+    <script defer src="./client.js"></script>
+    <script defer src="./course.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <span class="mark" aria-hidden="true">知</span><strong>知页</strong
+        ><span class="divider"></span>智能软件概论
+      </div>
+      <nav aria-label="会话工具">
+        <button id="profile">我的学情</button><button id="fresh">新建会话</button>
+      </nav>
+    </header>
+    <main>
+      <aside class="library">
+        <h2>课程目录</h2>
+        <p id="scale" role="status">正在读取课件…</p>
+        <button type="button" id="all-course" aria-current="true">全课程提问</button>
+        <label class="mobile" for="chapter-select">提问范围</label
+        ><select id="chapter-select" class="mobile">
+          <option value="0">全课程提问</option>
+        </select>
+        <div class="chapter-list" id="chapters" aria-label="选择章节"></div>
+      </aside>
+      <section class="workspace" aria-label="学习工作区">
+        <div class="hero">
+          <div>
+            <p class="subject">智能软件概论 / 课程知识库</p>
+            <h1 id="workspace-title">全课程提问</h1>
+            <p id="chapter-title">首次打开正在加载课程资料，请稍候…</p>
+          </div>
+          <div class="book-art" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+        <div class="actions" id="chapter-actions" aria-label="章节操作" hidden>
+          <button id="overview"><b>章节导读</b><small>查看本章内容</small></button
+          ><button id="practice"><b>章节测验</b><small>选择题型与数量</small></button
+          ><button id="path"><b>学习路径</b><small>按章节安排复习</small></button>
+        </div>
+        <div
+          class="transcript"
+          id="messages"
+          role="log"
+          aria-label="对话记录"
+          aria-live="polite"
+        ></div>
+        <form id="composer">
+          <div id="question-modes" role="group" aria-label="提问方式">
+            <button type="button" id="one-question" aria-pressed="true">单题提问</button>
+            <button type="button" id="many-questions" aria-pressed="false">同时问多题</button>
+          </div>
+          <label id="question-label" for="input">向全课程提问</label>
+          <div class="input-row">
+            <textarea
+              rows="2"
+              maxlength="4000"
+              id="input"
+              placeholder="例如：自主计算的目标是什么？"
+            ></textarea>
+            <textarea
+              id="batch-input"
+              rows="4"
+              maxlength="4000"
+              hidden
+              placeholder="物联网平台如何分层？&#10;自主计算系统有哪些特性？"
+            ></textarea>
+            <button class="primary" id="send">发送</button>
+          </div>
+          <div class="foot">
+            <span id="mode"></span><span id="keyboard-hint">Enter 发送 · Shift + Enter 换行</span>
+          </div>
+        </form>
+        <p id="notice" role="status"></p>
+        <section id="sample" aria-label="本章示例"></section>
+      </section>
+    </main>
+    <dialog id="dialog" aria-labelledby="dialog-title">
+      <div class="dialog-head">
+        <h2 id="dialog-title"></h2>
+        <button id="close" aria-label="关闭弹窗">关闭</button>
+      </div>
+      <div id="dialog-body"></div>
+    </dialog>
+  </body>
+</html>
